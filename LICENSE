@@ -22,5 +22,5 @@ SOFTWARE.
 
 ---------------------------------------------------------------------------
 Scope: this license applies to the source code of this repository (HTML, CSS,
-JavaScript and SVG icons). The written articles inside /data are licensed
+JavaScript and SVG icons). The written articles inside src/lib/data are licensed
 separately under CC BY 4.0; see LICENSE-CONTENT.md.

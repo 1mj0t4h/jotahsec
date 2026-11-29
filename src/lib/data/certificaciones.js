@@ -3,7 +3,7 @@
    Los nombres de normas y organizaciones pertenecen a sus titulares y se usan solo para identificarlas.
 
    Para marcar una tarjeta como privada, cambia `privado: false` por `privado: true`. */
-(window.JOTAHSEC_SECCIONES = window.JOTAHSEC_SECCIONES || []).push({
+export default {
   id: 'certificaciones',
   titulo: 'Certificaciones',
   descripcion: 'Certificaciones e informes de auditoría que una organización puede obtener para demostrar que gestiona bien la seguridad.',
@@ -456,4 +456,4 @@
 </div>`
     }
   ]
-});
+};
