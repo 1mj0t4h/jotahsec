@@ -3,7 +3,7 @@
    Los nombres de marcos y organizaciones pertenecen a sus titulares y se usan solo para identificarlos.
 
    Para marcar una tarjeta como privada, cambia `privado: false` por `privado: true`. */
-(window.JOTAHSEC_SECCIONES = window.JOTAHSEC_SECCIONES || []).push({
+export default {
   id: 'marcos',
   titulo: 'Marcos de referencia',
   descripcion: 'Guías, catálogos y modelos abiertos que ayudan a diseñar, priorizar y evaluar la seguridad.',
@@ -241,4 +241,4 @@
 </div>`
     }
   ]
-});
+};

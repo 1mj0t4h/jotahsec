@@ -1,6 +1,6 @@
 # Licencia del contenido
 
-Los textos y artículos de jotahsec (los archivos de la carpeta `data/`) son
+Los textos y artículos de jotahsec (los archivos de la carpeta `src/lib/data/`) son
 contenido original y se publican bajo la licencia
 **Creative Commons Atribución 4.0 Internacional (CC BY 4.0)**.
 
