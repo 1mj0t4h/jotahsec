@@ -3,15 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://raw.githubusercontent.com; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <title>jotahsec · Seguridad de la información</title>
-  <meta name="description" content="jotahsec: blog de seguridad de la información. Guías sobre certificaciones y marcos de referencia de ciberseguridad.">
+  <title>Radar de amenazas · jotahsec</title>
+  <meta name="description" content="jotahsec: radar de amenazas en tiempo real. Vulnerabilidades (CVE) nuevas y explotadas, noticias y actividad maliciosa, priorizadas y en un mapa.">
   <meta name="theme-color" content="#ffffff">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="assets/css/radar.css">
 </head>
-<body>
+<body class="radar-page">
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
 
   <header class="site-header">
@@ -22,45 +23,141 @@
         </span>
         <span class="brand-name">jotahsec</span>
       </a>
-      <p class="brand-tagline">Seguridad de la información, explicada con claridad.</p>
+      <nav class="site-nav" aria-label="Secciones">
+        <a href="./" aria-current="page">Radar</a>
+        <a href="conocimiento.html">Guías</a>
+      </nav>
     </div>
   </header>
 
-  <main id="contenido" class="container">
-    <section class="intro">
-      <h1>Centro de conocimiento</h1>
-      <p>Guías prácticas sobre las certificaciones y los marcos de referencia más usados en ciberseguridad: qué son, para qué sirven y cómo se obtienen o adoptan.</p>
+  <main id="contenido" class="container radar">
+    <section class="radar-head">
+      <div>
+        <h1>Radar de amenazas</h1>
+        <p class="radar-lead">Vulnerabilidades nuevas y explotadas, noticias y actividad maliciosa de fuentes públicas: deduplicadas, clasificadas y ordenadas por prioridad.</p>
+      </div>
+      <div class="live-box" id="estado" aria-live="polite">
+        <span class="live-dot" id="estado-punto" aria-hidden="true"></span>
+        <div class="live-text">
+          <strong id="estado-titulo">Conectando…</strong>
+          <span id="estado-detalle">Cargando datos</span>
+        </div>
+        <button type="button" class="btn btn-sm" id="btn-actualizar">Actualizar</button>
+        <button type="button" class="btn btn-sm" id="btn-alertas" aria-pressed="false">Alertas</button>
+      </div>
     </section>
 
-    <div id="secciones" aria-live="polite">
-      <noscript><p class="noscript">Este sitio necesita JavaScript para mostrar el contenido.</p></noscript>
+    <section class="kpis" aria-label="Resumen">
+      <div class="kpi"><span class="kpi-label">Nuevas en 24 h</span><strong class="kpi-value" id="kpi-nuevas">—</strong></div>
+      <div class="kpi kpi-critica"><span class="kpi-label">Críticas en 24 h</span><strong class="kpi-value" id="kpi-criticas">—</strong></div>
+      <div class="kpi kpi-explotada"><span class="kpi-label">Explotadas activamente</span><strong class="kpi-value" id="kpi-explotadas">—</strong></div>
+      <div class="kpi"><span class="kpi-label">En seguimiento</span><strong class="kpi-value" id="kpi-total">—</strong></div>
+      <div class="kpi"><span class="kpi-label">Fuentes activas</span><strong class="kpi-value" id="kpi-fuentes">—</strong></div>
+    </section>
+
+    <div class="radar-grid">
+      <section class="panel panel-map" aria-labelledby="titulo-mapa">
+        <div class="panel-head">
+          <h2 id="titulo-mapa">Mapa de actividad</h2>
+          <div class="seg" role="group" aria-label="Capa del mapa" id="capas">
+            <button type="button" data-capa="total" aria-pressed="true">Todo</button>
+            <button type="button" data-capa="news" aria-pressed="false">Noticias</button>
+            <button type="button" data-capa="infra" aria-pressed="false">Infraestructura</button>
+          </div>
+        </div>
+        <div class="map-wrap" id="mapa">
+          <div class="map-tip" id="mapa-tip" hidden></div>
+        </div>
+        <div class="map-foot">
+          <div class="map-legend" id="mapa-leyenda" aria-hidden="true"></div>
+          <p class="map-note" id="mapa-nota">Países citados en noticias y ubicación de infraestructura maliciosa. Haz clic en un país para filtrar.</p>
+        </div>
+      </section>
+
+      <section class="panel panel-live" aria-labelledby="titulo-vivo">
+        <div class="panel-head">
+          <h2 id="titulo-vivo">En vivo</h2>
+          <span class="muted small" id="vivo-nota">Lo último detectado</span>
+        </div>
+        <ol class="live-list" id="vivo"></ol>
+      </section>
     </div>
+
+    <div class="radar-grid radar-grid-3">
+      <section class="panel" aria-labelledby="titulo-linea">
+        <div class="panel-head">
+          <h2 id="titulo-linea">Últimas 48 horas</h2>
+          <div class="chart-legend" aria-hidden="true">
+            <span><i class="sw sw-hi"></i>Crítica o alta</span>
+            <span><i class="sw sw-lo"></i>Resto</span>
+          </div>
+        </div>
+        <div class="timeline" id="linea"></div>
+      </section>
+      <section class="panel" aria-labelledby="titulo-tipos">
+        <div class="panel-head"><h2 id="titulo-tipos">Tipos de ataque</h2></div>
+        <ul class="bars" id="tipos"></ul>
+      </section>
+      <section class="panel" aria-labelledby="titulo-fabricantes">
+        <div class="panel-head"><h2 id="titulo-fabricantes">Fabricantes y ecosistemas</h2></div>
+        <ul class="bars" id="fabricantes"></ul>
+      </section>
+    </div>
+
+    <section class="panel" aria-labelledby="titulo-prioridad">
+      <div class="panel-head">
+        <h2 id="titulo-prioridad">Prioridad</h2>
+        <span class="muted small" id="resultado"></span>
+      </div>
+      <div class="filters">
+        <input type="search" id="filtro-q" placeholder="Buscar CVE, fabricante, producto…" aria-label="Buscar">
+        <div class="seg" role="group" aria-label="Tipo" id="filtro-tipo">
+          <button type="button" data-tipo="" aria-pressed="true">Todo</button>
+          <button type="button" data-tipo="vuln" aria-pressed="false">Vulnerabilidades</button>
+          <button type="button" data-tipo="news" aria-pressed="false">Noticias</button>
+          <button type="button" data-tipo="infra" aria-pressed="false">Infraestructura</button>
+        </div>
+        <div class="chips" role="group" aria-label="Nivel" id="filtro-nivel"></div>
+        <label class="check"><input type="checkbox" id="filtro-explotadas"> Solo explotadas</label>
+        <div class="active-filters" id="filtros-activos"></div>
+      </div>
+      <ol class="threat-list" id="lista"></ol>
+      <div class="show-more"><button type="button" class="link-btn" id="ver-mas" hidden>Ver más</button></div>
+    </section>
+
+    <section class="panel" aria-labelledby="titulo-fuentes">
+      <div class="panel-head">
+        <h2 id="titulo-fuentes">Fuentes</h2>
+        <span class="muted small" id="fuentes-nota"></span>
+      </div>
+      <ul class="sources" id="fuentes"></ul>
+    </section>
   </main>
 
   <footer class="site-footer">
     <div class="container footer-inner">
       <p class="disclaimer">
-        <strong>Aviso:</strong> jotahsec es un proyecto independiente con fines educativos e informativos. No está afiliado, patrocinado ni respaldado por ISO, IEC, AICPA, PCI SSC, Cloud Security Alliance, OWASP Foundation, The MITRE Corporation, NIST, CIS ni ninguna otra organización mencionada. Los nombres de normas, marcos y organizaciones son marcas o denominaciones de sus respectivos titulares y se citan solo para identificarlos. El contenido no constituye asesoría legal, de auditoría ni de cumplimiento; consulta siempre las fuentes oficiales.
+        <strong>Aviso:</strong> el radar agrega información pública de terceros de forma automática y puede contener errores u omisiones. La prioridad es una estimación orientativa; verifica siempre el aviso del fabricante antes de actuar. jotahsec es un proyecto independiente y no está afiliado a ninguna de las fuentes ni organizaciones citadas.
       </p>
       <p class="licenses">
-        © <span id="anio"></span> jotahsec · Código bajo licencia <a href="https://github.com/1mj0t4h/jotahsec/blob/main/LICENSE" rel="noopener noreferrer">MIT</a> · Contenido bajo <a href="https://creativecommons.org/licenses/by/4.0/deed.es" rel="license noopener noreferrer">CC BY 4.0</a>
+        © <span id="anio"></span> jotahsec · Código bajo licencia <a href="https://github.com/1mj0t4h/jotahsec/blob/main/LICENSE" rel="noopener noreferrer">MIT</a>
       </p>
     </div>
   </footer>
 
-  <dialog id="visor" class="viewer" aria-labelledby="visor-titulo">
+  <dialog id="detalle" class="viewer viewer-narrow" aria-labelledby="detalle-titulo">
     <div class="viewer-bar">
-      <p id="visor-titulo" class="viewer-bar-title"></p>
+      <p id="detalle-titulo" class="viewer-bar-title"></p>
       <button type="button" class="icon-btn" data-cerrar aria-label="Cerrar">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
       </button>
     </div>
-    <article id="visor-cuerpo" class="viewer-body prose" tabindex="-1"></article>
+    <article id="detalle-cuerpo" class="viewer-body detail" tabindex="-1"></article>
   </dialog>
 
-  <script src="assets/js/icons.js"></script>
-  <script src="data/certificaciones.js"></script>
-  <script src="data/marcos.js"></script>
-  <script src="assets/js/app.js"></script>
+  <script src="assets/js/radar-config.js"></script>
+  <script src="assets/js/radar-core.js"></script>
+  <script src="assets/js/radar-world.js"></script>
+  <script src="assets/js/radar.js"></script>
 </body>
 </html>

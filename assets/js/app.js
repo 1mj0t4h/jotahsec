@@ -168,7 +168,7 @@
       visor.close();
     }
     if (!item || item.privado) {
-      document.title = 'jotahsec · Seguridad de la información';
+      document.title = 'Guías · jotahsec';
     }
   }
 

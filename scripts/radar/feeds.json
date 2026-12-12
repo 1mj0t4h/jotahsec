@@ -1,0 +1,15 @@
+{
+  "_comentario": "Fuentes de noticias (RSS/Atom). Para agregar una, añade un objeto con id, name, url y home. lang es informativo.",
+  "feeds": [
+    { "id": "news-thehackernews", "name": "The Hacker News", "url": "https://feeds.feedburner.com/TheHackersNews", "home": "https://thehackernews.com/", "lang": "en" },
+    { "id": "news-bleepingcomputer", "name": "BleepingComputer", "url": "https://www.bleepingcomputer.com/feed/", "home": "https://www.bleepingcomputer.com/", "lang": "en" },
+    { "id": "news-securityweek", "name": "SecurityWeek", "url": "https://www.securityweek.com/feed/", "home": "https://www.securityweek.com/", "lang": "en" },
+    { "id": "news-therecord", "name": "The Record", "url": "https://therecord.media/feed", "home": "https://therecord.media/", "lang": "en" },
+    { "id": "news-darkreading", "name": "Dark Reading", "url": "https://www.darkreading.com/rss.xml", "home": "https://www.darkreading.com/", "lang": "en" },
+    { "id": "news-krebs", "name": "Krebs on Security", "url": "https://krebsonsecurity.com/feed/", "home": "https://krebsonsecurity.com/", "lang": "en" },
+    { "id": "news-sans-isc", "name": "SANS Internet Storm Center", "url": "https://isc.sans.edu/rssfeed_full.xml", "home": "https://isc.sans.edu/", "lang": "en" },
+    { "id": "news-cisa", "name": "CISA (avisos)", "url": "https://www.cisa.gov/cybersecurity-advisories/all.xml", "home": "https://www.cisa.gov/news-events/cybersecurity-advisories", "lang": "en" },
+    { "id": "news-ncsc-uk", "name": "NCSC (Reino Unido)", "url": "https://www.ncsc.gov.uk/api/1/services/v1/all-rss-feed.xml", "home": "https://www.ncsc.gov.uk/", "lang": "en" },
+    { "id": "news-welivesecurity", "name": "WeLiveSecurity (ESET)", "url": "https://www.welivesecurity.com/es/rss/feed/", "home": "https://www.welivesecurity.com/es/", "lang": "es" }
+  ]
+}
